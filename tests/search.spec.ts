@@ -1,23 +1,17 @@
 import { test, expect } from '@playwright/test';
 
-test('search shows matching products', async ({ page }) => {
+  test('search shows matching products', async ({ page }) => {
   await page.goto('https://practicesoftwaretesting.com');
 
-  // Type into the search box
-  await page.getByRole('textbox', { name: 'Search' }).fill('pliers');
-
-  // Find the Search button, then click it
-  await page.getByRole('button', { name: 'Search' }).click();
-
-  // TODO 2: check that the heading "Searched for: pliers" is visible
-  await expect(page.getByRole('heading', { name: 'Searched for: pliers' })).toBeVisible()
-
-    // Every product name on the page
+  // Wait for the first product list, so it can't replace the search results later
   const names = page.getByTestId('product-name');
-
-  // There is at least one product
   await expect(names).not.toHaveCount(0);
 
-  // No product is missing the word "pliers"
+  await page.getByRole('textbox', { name: 'Search' }).fill('pliers');
+  await page.getByRole('button', { name: 'Search' }).click();
+  await expect(page.getByRole('heading', { name: 'Searched for: pliers' })).toBeVisible();
+
+  // There are results, and every one is pliers
+  await expect(names).not.toHaveCount(0);
   await expect(names.filter({ hasNotText: /pliers/i })).toHaveCount(0);
-  });
+});
