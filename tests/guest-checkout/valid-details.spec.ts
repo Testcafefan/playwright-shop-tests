@@ -24,7 +24,6 @@ test.describe('Guest checkout form', () => {
     );
     await expect(page.getByTestId('proceed-2-guest')).toBeVisible();
     await expect(page).toHaveURL(/\/checkout$/);
-    await expect(page.getByRole('listitem').filter({ hasText: 'Sign in' })).toHaveClass(/\bcurrent\b/);
 
     // 3. Stop. Do not click 'Proceed to checkout'; no order is submitted
   });

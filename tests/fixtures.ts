@@ -25,7 +25,8 @@ export const test = base.extend<Fixtures>({
   // Signs in with the shop's public demo account
   loggedInPage: async ({ page }, use) => {
     await page.goto('https://practicesoftwaretesting.com/auth/login');
-    await page.getByTestId('email').fill('customer@practicesoftwaretesting.com');
+   // await page.getByTestId('email').fill('customer@practicesoftwaretesting.com');
+   await page.getByTestId('email').fill('customer2@practicesoftwaretesting.com');
     await page.getByTestId('password').fill('welcome01');
     await page.getByTestId('login-submit').click();
     await expect(page.getByTestId('nav-menu')).toBeVisible(); // wait until signed in
